@@ -118,7 +118,5 @@ header and Received-chain analysis · IOC extraction and defanging · MITRE ATT&
 - MITRE ATT&CK T1566 Phishing: https://attack.mitre.org/techniques/T1566/
 - Inspired by phishing-analysis resources listed in [awesome-cyber-security](https://github.com/okhosting/awesome-cyber-security) and the SOC playbooks of LetsDefend / Blue Team Labs Online. No code copied.
 
-Parts of this project were developed with AI assistance.
-
 ## License
 MIT
