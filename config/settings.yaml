@@ -1,0 +1,11 @@
+# Domains your organisation owns or trusts. Lookalikes of these are flagged.
+# The sample data uses fictitious companies (Contoso, Fabrikam, Northwind).
+protected_domains:
+  - contoso.com
+  - fabrikam.com
+  - northwindtraders.com
+
+# Names of executives often impersonated in CEO fraud / BEC.
+executive_names:
+  - olivia weber
+  - daniel brandt
