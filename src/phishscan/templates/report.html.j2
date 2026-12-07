@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Email Analysis</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#253445;--text:#e6edf3;--muted:#8b9bb0;--mal:#d62828;--sus:#f77f00;--low:#2a9d8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 64px}h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:0 0 6px}
+h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.summary td:first-child{width:90px}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-weight:700;font-size:12px;text-transform:uppercase}
+.malicious{background:var(--mal);color:#fff}.suspicious{background:var(--sus);color:#111}.low{background:var(--low);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
+.score{font-size:30px;font-weight:700}
+.bar{height:8px;background:#0b1118;border-radius:4px;overflow:hidden;margin-top:6px;width:220px}.bar>span{display:block;height:100%}
+code{background:#0b1118;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.pts{font-weight:700;color:var(--sus)}.ok{color:var(--low)}.bad{color:var(--mal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Phishing Email Analysis</h1>
+<div class="muted">phishing-email-analyzer v{{ version }} · {{ generated }} · links analysed statically, never opened</div>
+
+<div class="card"><h2>Overview</h2>
+<table class="summary"><thead><tr><th>Verdict</th><th>Score</th><th>Subject</th><th>From</th><th>Findings</th></tr></thead><tbody>
+{% for d, m in results %}<tr><td><span class="badge {{ 'low' if d.verdict=='low risk' else d.verdict }}">{{ d.verdict }}</span></td><td>{{ d.score }}</td><td>{{ d.subject }}</td><td><code>{{ d['from'] }}</code></td><td>{{ d.findings|length }}</td></tr>{% endfor %}
+</tbody></table></div>
+
+{% for d, m in results %}
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>{{ d.subject }}</h2><div class="muted">{{ d.file }}</div></div>
+    <div style="text-align:right"><span class="badge {{ 'low' if d.verdict=='low risk' else d.verdict }}">{{ d.verdict }}</span>
+      <div class="score">{{ d.score }}<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:{{ d.score }}%;background:{{ '#d62828' if d.score>=60 else ('#f77f00' if d.score>=30 else '#2a9d8f') }}"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>{{ d['from'] }}</code></td></tr>
+      <tr><td>Reply-To</td><td><code>{{ d.reply_to|join(', ') or '–' }}</code></td></tr>
+      <tr><td>Return-Path</td><td><code>{{ d.return_path or '–' }}</code></td></tr>
+      <tr><td>Origin IP</td><td><code>{{ d.originating_ip or '–' }}</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      {% set al = d.dmarc_alignment %}
+      <tr><td>SPF</td><td class="{{ 'ok' if al.spf_result=='pass' else 'bad' }}">{{ al.spf_result }}</td><td><code>{{ al.spf_domain }}</code> {{ 'aligned' if al.spf_aligned else 'not aligned' }}</td></tr>
+      <tr><td>DKIM</td><td class="{{ 'ok' if al.dkim_result=='pass' else 'bad' }}">{{ al.dkim_result or 'none' }}</td><td><code>{{ al.dkim_domain or '–' }}</code> {{ 'aligned' if al.dkim_aligned else 'not aligned' }}</td></tr>
+      <tr><td>DMARC</td><td class="{{ 'ok' if al.computed_dmarc=='pass' else 'bad' }}">{{ al.computed_dmarc }}</td><td>receiver reported: {{ al.reported_dmarc or '–' }}</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  {% for f in d.findings|sort(attribute='points', reverse=True) %}<tr><td class="pts">+{{ f.points }}</td><td>{{ f.title }}</td><td><code>{{ f.evidence }}</code></td><td>{{ f.why }}</td><td>{{ f.mitre|join(', ') }}</td></tr>
+  {% else %}<tr><td colspan="5" class="ok">No suspicious indicators found.</td></tr>{% endfor %}</tbody></table>
+  {% if d.urls %}<h3>Links (defanged)</h3><table><thead><tr><th>URL</th><th>Shown text</th><th>Flags</th></tr></thead><tbody>
+  {% for u in d.urls %}<tr><td><code>{{ u.defanged }}</code></td><td>{{ u.anchor_text or '–' }}</td><td>{{ u.flags|join(', ') or '–' }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+  {% if d.attachments %}<h3>Attachments</h3><table><thead><tr><th>File</th><th>Type</th><th>Size</th><th>SHA-256</th></tr></thead><tbody>
+  {% for a in d.attachments %}<tr><td>{{ a.filename }}</td><td>{{ a.content_type }}</td><td>{{ a.size }} B</td><td><code>{{ a.sha256 }}</code></td></tr>{% endfor %}</tbody></table>{% endif %}
+  {% if m %}<h3>MITRE ATT&amp;CK</h3><p>{% for t, n in m %}<code>{{ t }}</code> {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+</div>
+{% endfor %}
+<p class="muted">Sample emails are synthetic. Scores are heuristic and explainable, not a guarantee.</p>
+</main></body></html>
