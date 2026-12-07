@@ -167,3 +167,11 @@ def test_html_report_escapes_email_content(tmp_path):
 def test_cli_expands_wildcards_itself(tmp_path):
     assert cli.main(["analyze", str(SAMPLES / "*.eml"), "--out", str(tmp_path)]) == 0
     assert len(json.loads((tmp_path / "results.json").read_text())["results"]) == 5
+
+
+def test_cli_survives_legacy_windows_console(tmp_path, monkeypatch):
+    import io
+    import sys
+    (tmp_path / "u.eml").write_bytes("From: a@b.com\r\nSubject: =?utf-8?b?4oCTIOKGkiDwn5Ga?=\r\n\r\nhi\r\n".encode())
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(io.BytesIO(), encoding="cp437"))
+    assert cli.main(["analyze", str(tmp_path / "u.eml"), "--out", str(tmp_path / "r")]) == 0

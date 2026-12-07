@@ -1,20 +1,20 @@
-[LOW RISK  ]   0/100  01-legit-newsletter.eml  — Contoso Security Bulletin – December 2026
-[MALICIOUS ] 100/100  02-credential-phish.eml  — Urgent: your Contoso password expires today
+[LOW RISK  ]   0/100  01-legit-newsletter.eml  - Contoso Security Bulletin – December 2026
+[MALICIOUS ] 100/100  02-credential-phish.eml  - Urgent: your Contoso password expires today
       +30  Sender domain imitates contoso.com
       +25  Link points to a lookalike of a protected domain
       +25  Link text shows a different domain than the real target
       +20  DMARC fails (no aligned SPF or DKIM pass)
-[MALICIOUS ] 100/100  03-malware-invoice.eml  — Invoice 7781 overdue – payment required
+[MALICIOUS ] 100/100  03-malware-invoice.eml  - Invoice 7781 overdue – payment required
       +40  Executable or script attachment with double extension
       +30  Sender domain imitates fabrikam.com
       +25  Macro-enabled Office attachment
       +20  DMARC fails (no aligned SPF or DKIM pass)
-[MALICIOUS ]  68/100  04-bec-ceo-fraud.eml  — Confidential – quick favour
+[MALICIOUS ]  68/100  04-bec-ceo-fraud.eml  - Confidential – quick favour
       +30  Executive name sent from a free webmail account
       +15  Reply-To differs from From domain
       +15  Payment request from an unverified sender
       +8   Urgency or pressure language
-[LOW RISK  ]  13/100  05-legit-mailing-list.eml  — Team lunch Friday
+[LOW RISK  ]  13/100  05-legit-mailing-list.eml  - Team lunch Friday
       +8   SPF softfail
       +5   Return-Path domain differs from From domain
 Reports written to examples/sample-report/ (report.html, results.json, one .md per email)

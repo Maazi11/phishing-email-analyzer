@@ -89,7 +89,7 @@ spoofing** (forwarding via a list, rescued by aligned DKIM). Full output:
 ```bash
 pytest -v
 ```
-35 tests: domain logic (organisational domain, lookalikes and non-lookalikes,
+36 tests: domain logic (organisational domain, lookalikes and non-lookalikes,
 alignment), header and Authentication-Results parsing, link flags, the five
 scenarios end-to-end, CLI behaviour, and an **HTML-injection test** proving that
 hostile email content is escaped in the report. CI runs on Python 3.10 and 3.12.

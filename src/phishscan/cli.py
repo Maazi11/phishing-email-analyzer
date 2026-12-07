@@ -24,6 +24,9 @@ def load_config(path: str | None) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # legacy Windows consoles (cp1252/cp437) can't print every character
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(prog="phishscan", description="Static, explainable phishing analysis of .eml files.")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -48,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     for a in analyses:
         name = Path(a.email.path).stem
         (out / f"{name}.md").write_text(report.markdown(a), encoding="utf-8")
-        print(f"[{a.verdict.upper():10}] {a.score:3}/100  {Path(a.email.path).name}  — {a.email.subject}")
+        print(f"[{a.verdict.upper():10}] {a.score:3}/100  {Path(a.email.path).name}  - {a.email.subject}")
         for f in sorted(a.findings, key=lambda f: -f.points)[:4]:
             print(f"      +{f.points:<3} {f.title}")
     report.write_json(out / "results.json", analyses)
