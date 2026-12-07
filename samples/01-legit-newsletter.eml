@@ -1,0 +1,38 @@
+Received: from mail-out3.contoso.com (mail-out3.contoso.com [10.20.30.40]) by
+ mx.northwindtraders.com with ESMTPS; Tue, 01 Dec 2026 08:02:11 +0000
+Authentication-Results: mx.northwindtraders.com; spf=pass
+ smtp.mailfrom=bounces.contoso.com; dkim=pass header.d=contoso.com; dmarc=pass
+ header.from=contoso.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=contoso.com; s=sel1;
+ h=from:to:subject:date; bh=placeholder=; b=placeholder=
+Return-Path: <bounce-7731@bounces.contoso.com>
+From: Contoso Security Team <security-news@contoso.com>
+To: m.schmidt@northwindtraders.com
+Subject: Contoso Security Bulletin =?utf-8?b?4oCT?= December 2026
+Date: Tue, 01 Dec 2026 08:02:11 +0000
+Message-ID: <bulletin-2026-12@contoso.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2140733003074439145=="
+
+--===============2140733003074439145==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+This month's patch summary is available at https://www.contoso.com/security/b=
+ulletins/2026-12
+
+Contoso Security Team
+
+--===============2140733003074439145==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<p>Hello,</p><p>This month's patch summary is on our <a href=3D"https://www.c=
+ontoso.com/security/bulletins/2026-12">security bulletin page</a>.</p><p>Cont=
+oso Security Team</p>
+
+--===============2140733003074439145==--

@@ -1,0 +1,24 @@
+Received: from lists.northwindtraders-events.org
+ (lists.northwindtraders-events.org [10.8.0.12]) by mx.northwindtraders.com
+ with ESMTPS; Wed, 02 Dec 2026 07:30:00 +0000
+Authentication-Results: mx.northwindtraders.com; spf=softfail
+ smtp.mailfrom=lists.northwindtraders-events.org; dkim=pass
+ header.d=northwindtraders.com; dmarc=pass header.from=northwindtraders.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=northwindtraders.com;
+ s=sel1; h=from:to:subject:date; bh=placeholder=; b=placeholder=
+Return-Path: <bounces@lists.northwindtraders-events.org>
+From: Daniel Brandt <d.brandt@northwindtraders.com>
+To: team@northwindtraders.com
+Subject: Team lunch Friday
+Date: Wed, 02 Dec 2026 07:30:00 +0000
+Message-ID: <lunch-0212@northwindtraders.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi all,
+
+Lunch on Friday at 12:30 in the canteen. Menu: https://intranet.northwindtrad=
+ers.com/canteen
+
+Daniel
