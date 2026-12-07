@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Email Analysis</title>
+<style>
+:root{--bg:#0f1720;--panel:#16212d;--line:#253445;--text:#e6edf3;--muted:#8b9bb0;--mal:#d62828;--sus:#f77f00;--low:#2a9d8f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:32px 24px 64px}h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:0 0 6px}
+h3{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.summary td:first-child{width:90px}
+.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-weight:700;font-size:12px;text-transform:uppercase}
+.malicious{background:var(--mal);color:#fff}.suspicious{background:var(--sus);color:#111}.low{background:var(--low);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:22px 0}
+.score{font-size:30px;font-weight:700}
+.bar{height:8px;background:#0b1118;border-radius:4px;overflow:hidden;margin-top:6px;width:220px}.bar>span{display:block;height:100%}
+code{background:#0b1118;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}
+.pts{font-weight:700;color:var(--sus)}.ok{color:var(--low)}.bad{color:var(--mal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Phishing Email Analysis</h1>
+<div class="muted">phishing-email-analyzer v0.1.0 · 2026-12-07 19:39 UTC · links analysed statically, never opened</div>
+
+<div class="card"><h2>Overview</h2>
+<table class="summary"><thead><tr><th>Verdict</th><th>Score</th><th>Subject</th><th>From</th><th>Findings</th></tr></thead><tbody>
+<tr><td><span class="badge low">low risk</span></td><td>0</td><td>Contoso Security Bulletin – December 2026</td><td><code>Contoso Security Team &lt;security-news@contoso.com&gt;</code></td><td>0</td></tr><tr><td><span class="badge malicious">malicious</span></td><td>100</td><td>Urgent: your Contoso password expires today</td><td><code>Contoso IT Support &lt;it-support@c0ntoso.com&gt;</code></td><td>13</td></tr><tr><td><span class="badge malicious">malicious</span></td><td>100</td><td>Invoice 7781 overdue – payment required</td><td><code>Fabrikam Billing &lt;billing@fabrikam-invoices.top&gt;</code></td><td>8</td></tr><tr><td><span class="badge malicious">malicious</span></td><td>68</td><td>Confidential – quick favour</td><td><code>Olivia Weber &lt;olivia.weber.office@gmail.com&gt;</code></td><td>4</td></tr><tr><td><span class="badge low">low risk</span></td><td>13</td><td>Team lunch Friday</td><td><code>Daniel Brandt &lt;d.brandt@northwindtraders.com&gt;</code></td><td>2</td></tr>
+</tbody></table></div>
+
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>Contoso Security Bulletin – December 2026</h2><div class="muted">samples/01-legit-newsletter.eml</div></div>
+    <div style="text-align:right"><span class="badge low">low risk</span>
+      <div class="score">0<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:0%;background:#2a9d8f"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>Contoso Security Team &lt;security-news@contoso.com&gt;</code></td></tr>
+      <tr><td>Reply-To</td><td><code>–</code></td></tr>
+      <tr><td>Return-Path</td><td><code>bounce-7731@bounces.contoso.com</code></td></tr>
+      <tr><td>Origin IP</td><td><code>10.20.30.40</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      
+      <tr><td>SPF</td><td class="ok">pass</td><td><code>bounces.contoso.com</code> aligned</td></tr>
+      <tr><td>DKIM</td><td class="ok">pass</td><td><code>contoso.com</code> aligned</td></tr>
+      <tr><td>DMARC</td><td class="ok">pass</td><td>receiver reported: pass</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr><td colspan="5" class="ok">No suspicious indicators found.</td></tr></tbody></table>
+  <h3>Links (defanged)</h3><table><thead><tr><th>URL</th><th>Shown text</th><th>Flags</th></tr></thead><tbody>
+  <tr><td><code>hxxps[://]www[.]contoso[.]com/security/bulletins/2026-12</code></td><td>security bulletin page</td><td>–</td></tr></tbody></table>
+  
+  
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>Urgent: your Contoso password expires today</h2><div class="muted">samples/02-credential-phish.eml</div></div>
+    <div style="text-align:right"><span class="badge malicious">malicious</span>
+      <div class="score">100<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:100%;background:#d62828"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>Contoso IT Support &lt;it-support@c0ntoso.com&gt;</code></td></tr>
+      <tr><td>Reply-To</td><td><code>helpdesk-reset@mail-collector.example</code></td></tr>
+      <tr><td>Return-Path</td><td><code>bounce@bulk-mailer.xyz</code></td></tr>
+      <tr><td>Origin IP</td><td><code>203.0.113.66</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      
+      <tr><td>SPF</td><td class="bad">fail</td><td><code>bulk-mailer.xyz</code> not aligned</td></tr>
+      <tr><td>DKIM</td><td class="bad">none</td><td><code>–</code> not aligned</td></tr>
+      <tr><td>DMARC</td><td class="bad">fail</td><td>receiver reported: fail</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr><td class="pts">+30</td><td>Sender domain imitates contoso.com</td><td><code>c0ntoso.com vs contoso.com</code></td><td>Lookalike domains are registered to impersonate a trusted organisation.</td><td>T1566, T1656, T1583.001</td></tr>
+  <tr><td class="pts">+25</td><td>Link points to a lookalike of a protected domain</td><td><code>hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber [contoso.com]</code></td><td>Static link analysis (the link was not opened).</td><td>T1566.002</td></tr>
+  <tr><td class="pts">+25</td><td>Link text shows a different domain than the real target</td><td><code>hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber [portal.contoso.com]</code></td><td>Static link analysis (the link was not opened).</td><td>T1566.002</td></tr>
+  <tr><td class="pts">+20</td><td>DMARC fails (no aligned SPF or DKIM pass)</td><td><code>From domain c0ntoso.com; SPF domain bulk-mailer.xyz (fail); DKIM domain None (none); receiver reported dmarc=fail</code></td><td>Nothing authenticates the visible From domain, which is exactly what spoofing exploits.</td><td>T1566, T1656</td></tr>
+  <tr><td class="pts">+15</td><td>SPF fail</td><td><code>spf=fail smtp.mailfrom=bulk-mailer.xyz</code></td><td>The sending server is not authorised to send for the envelope domain.</td><td>T1566</td></tr>
+  <tr><td class="pts">+15</td><td>Reply-To differs from From domain</td><td><code>From it-support@c0ntoso.com / Reply-To helpdesk-reset@mail-collector.example</code></td><td>Replies would go to a different organisation, a classic way to harvest responses or run BEC.</td><td></td></tr>
+  <tr><td class="pts">+10</td><td>Urgency or pressure language</td><td><code>urgent, immediately, within 24 hours, expires today, verify your account, password expires, action required</code></td><td>Pressure reduces the chance the recipient stops to verify.</td><td></td></tr>
+  <tr><td class="pts">+10</td><td>Asks the user to verify, reset or enter credentials</td><td><code>credential-related wording</code></td><td>Credential harvesting is the most common phishing goal.</td><td>T1566.002, T1598.003</td></tr>
+  <tr><td class="pts">+8</td><td>DKIM none</td><td><code>dkim=none</code></td><td>No valid cryptographic signature proves the message came from the claimed domain unmodified.</td><td></td></tr>
+  <tr><td class="pts">+8</td><td>Domain on a frequently abused TLD</td><td><code>hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber</code></td><td>Static link analysis (the link was not opened).</td><td>T1566.002</td></tr>
+  <tr><td class="pts">+8</td><td>URL shortener hides the destination</td><td><code>hxxps[://]bit[.]ly/3xPwReset</code></td><td>Static link analysis (the link was not opened).</td><td>T1566.002</td></tr>
+  <tr><td class="pts">+5</td><td>Return-Path domain differs from From domain</td><td><code>Return-Path bounce@bulk-mailer.xyz</code></td><td>Common with legitimate bulk mailers too, so it adds little on its own.</td><td></td></tr>
+  <tr><td class="pts">+4</td><td>Link uses plain HTTP</td><td><code>hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber</code></td><td>Static link analysis (the link was not opened).</td><td>T1566.002</td></tr>
+  </tbody></table>
+  <h3>Links (defanged)</h3><table><thead><tr><th>URL</th><th>Shown text</th><th>Flags</th></tr></thead><tbody>
+  <tr><td><code>hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber</code></td><td>https://portal.contoso.com/reset</td><td>no_tls, suspicious_tld, lookalike:contoso.com, display_mismatch:portal.contoso.com</td></tr><tr><td><code>hxxps[://]bit[.]ly/3xPwReset</code></td><td>this short link</td><td>url_shortener</td></tr></tbody></table>
+  
+  <h3>MITRE ATT&amp;CK</h3><p><code>T1566</code> Phishing · <code>T1566.002</code> Spearphishing Link · <code>T1583.001</code> Acquire Infrastructure: Domains · <code>T1598.003</code> Phishing for Information: Spearphishing Link · <code>T1656</code> Impersonation</p>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>Invoice 7781 overdue – payment required</h2><div class="muted">samples/03-malware-invoice.eml</div></div>
+    <div style="text-align:right"><span class="badge malicious">malicious</span>
+      <div class="score">100<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:100%;background:#d62828"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>Fabrikam Billing &lt;billing@fabrikam-invoices.top&gt;</code></td></tr>
+      <tr><td>Reply-To</td><td><code>–</code></td></tr>
+      <tr><td>Return-Path</td><td><code>billing@fabrikam-invoices.top</code></td></tr>
+      <tr><td>Origin IP</td><td><code>198.51.100.140</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      
+      <tr><td>SPF</td><td class="bad">softfail</td><td><code>fabrikam-invoices.top</code> aligned</td></tr>
+      <tr><td>DKIM</td><td class="bad">none</td><td><code>–</code> not aligned</td></tr>
+      <tr><td>DMARC</td><td class="bad">fail</td><td>receiver reported: fail</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr><td class="pts">+40</td><td>Executable or script attachment with double extension</td><td><code>Invoice_7781.pdf.exe (application/octet-stream, sha256 8e4d922bf0464c47…)</code></td><td>Opening it runs code on the endpoint.</td><td>T1566.001, T1204.002</td></tr>
+  <tr><td class="pts">+30</td><td>Sender domain imitates fabrikam.com</td><td><code>fabrikam-invoices.top vs fabrikam.com</code></td><td>Lookalike domains are registered to impersonate a trusted organisation.</td><td>T1566, T1656, T1583.001</td></tr>
+  <tr><td class="pts">+25</td><td>Macro-enabled Office attachment</td><td><code>Payment_details.docm (sha256 8e4d922bf0464c47…)</code></td><td>Macros are a common initial-access payload.</td><td>T1566.001, T1204.002</td></tr>
+  <tr><td class="pts">+20</td><td>DMARC fails (no aligned SPF or DKIM pass)</td><td><code>From domain fabrikam-invoices.top; SPF domain fabrikam-invoices.top (softfail); DKIM domain None (none); receiver reported dmarc=fail</code></td><td>Nothing authenticates the visible From domain, which is exactly what spoofing exploits.</td><td>T1566, T1656</td></tr>
+  <tr><td class="pts">+15</td><td>Payment request from an unverified sender</td><td><code>payment, invoice</code></td><td>Requests to move money must be verified out of band (phone the known contact).</td><td></td></tr>
+  <tr><td class="pts">+8</td><td>SPF softfail</td><td><code>spf=softfail smtp.mailfrom=fabrikam-invoices.top</code></td><td>The sending server is not authorised to send for the envelope domain.</td><td>T1566</td></tr>
+  <tr><td class="pts">+8</td><td>DKIM none</td><td><code>dkim=none</code></td><td>No valid cryptographic signature proves the message came from the claimed domain unmodified.</td><td></td></tr>
+  <tr><td class="pts">+8</td><td>Urgency or pressure language</td><td><code>immediately, final notice</code></td><td>Pressure reduces the chance the recipient stops to verify.</td><td></td></tr>
+  </tbody></table>
+  
+  <h3>Attachments</h3><table><thead><tr><th>File</th><th>Type</th><th>Size</th><th>SHA-256</th></tr></thead><tbody>
+  <tr><td>Invoice_7781.pdf.exe</td><td>application/octet-stream</td><td>84 B</td><td><code>8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d</code></td></tr><tr><td>Payment_details.docm</td><td>application/vnd.ms-word.document.macroenabled.12</td><td>84 B</td><td><code>8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d</code></td></tr></tbody></table>
+  <h3>MITRE ATT&amp;CK</h3><p><code>T1204.002</code> User Execution: Malicious File · <code>T1566</code> Phishing · <code>T1566.001</code> Spearphishing Attachment · <code>T1583.001</code> Acquire Infrastructure: Domains · <code>T1656</code> Impersonation</p>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>Confidential – quick favour</h2><div class="muted">samples/04-bec-ceo-fraud.eml</div></div>
+    <div style="text-align:right"><span class="badge malicious">malicious</span>
+      <div class="score">68<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:68%;background:#d62828"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>Olivia Weber &lt;olivia.weber.office@gmail.com&gt;</code></td></tr>
+      <tr><td>Reply-To</td><td><code>olivia.weber.ceo@proton.me</code></td></tr>
+      <tr><td>Return-Path</td><td><code>olivia.weber.office@gmail.com</code></td></tr>
+      <tr><td>Origin IP</td><td><code>192.0.2.41</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      
+      <tr><td>SPF</td><td class="ok">pass</td><td><code>gmail.com</code> aligned</td></tr>
+      <tr><td>DKIM</td><td class="ok">pass</td><td><code>gmail.com</code> aligned</td></tr>
+      <tr><td>DMARC</td><td class="ok">pass</td><td>receiver reported: pass</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr><td class="pts">+30</td><td>Executive name sent from a free webmail account</td><td><code>&#39;Olivia Weber&#39; &lt;olivia.weber.office@gmail.com&gt;</code></td><td>Typical of CEO fraud / business email compromise; authentication passes because the attacker owns the freemail account.</td><td>T1656, T1585.002</td></tr>
+  <tr><td class="pts">+15</td><td>Reply-To differs from From domain</td><td><code>From olivia.weber.office@gmail.com / Reply-To olivia.weber.ceo@proton.me</code></td><td>Replies would go to a different organisation, a classic way to harvest responses or run BEC.</td><td></td></tr>
+  <tr><td class="pts">+15</td><td>Payment request from an unverified sender</td><td><code>wire transfer, bank details</code></td><td>Requests to move money must be verified out of band (phone the known contact).</td><td></td></tr>
+  <tr><td class="pts">+8</td><td>Urgency or pressure language</td><td><code>urgent, confidential</code></td><td>Pressure reduces the chance the recipient stops to verify.</td><td></td></tr>
+  </tbody></table>
+  
+  
+  <h3>MITRE ATT&amp;CK</h3><p><code>T1585.002</code> Establish Accounts: Email Accounts · <code>T1656</code> Impersonation</p>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><h2>Team lunch Friday</h2><div class="muted">samples/05-legit-mailing-list.eml</div></div>
+    <div style="text-align:right"><span class="badge low">low risk</span>
+      <div class="score">13<span class="muted">/100</span></div>
+      <div class="bar"><span style="width:13%;background:#2a9d8f"></span></div></div>
+  </div>
+  <div class="grid">
+    <div><h3>Sender</h3><table>
+      <tr><td>From</td><td><code>Daniel Brandt &lt;d.brandt@northwindtraders.com&gt;</code></td></tr>
+      <tr><td>Reply-To</td><td><code>–</code></td></tr>
+      <tr><td>Return-Path</td><td><code>bounces@lists.northwindtraders-events.org</code></td></tr>
+      <tr><td>Origin IP</td><td><code>10.8.0.12</code> <span class="muted">(first hop)</span></td></tr></table></div>
+    <div><h3>Authentication</h3><table>
+      
+      <tr><td>SPF</td><td class="bad">softfail</td><td><code>lists.northwindtraders-events.org</code> not aligned</td></tr>
+      <tr><td>DKIM</td><td class="ok">pass</td><td><code>northwindtraders.com</code> aligned</td></tr>
+      <tr><td>DMARC</td><td class="ok">pass</td><td>receiver reported: pass</td></tr></table></div>
+  </div>
+  <h3>Findings (why this score)</h3>
+  <table><thead><tr><th>Points</th><th>Finding</th><th>Evidence</th><th>Why it matters</th><th>ATT&amp;CK</th></tr></thead><tbody>
+  <tr><td class="pts">+8</td><td>SPF softfail</td><td><code>spf=softfail smtp.mailfrom=lists.northwindtraders-events.org</code></td><td>The sending server is not authorised to send for the envelope domain.</td><td>T1566</td></tr>
+  <tr><td class="pts">+5</td><td>Return-Path domain differs from From domain</td><td><code>Return-Path bounces@lists.northwindtraders-events.org</code></td><td>Common with legitimate bulk mailers too, so it adds little on its own.</td><td></td></tr>
+  </tbody></table>
+  <h3>Links (defanged)</h3><table><thead><tr><th>URL</th><th>Shown text</th><th>Flags</th></tr></thead><tbody>
+  <tr><td><code>hxxps[://]intranet[.]northwindtraders[.]com/canteen</code></td><td>–</td><td>–</td></tr></tbody></table>
+  
+  <h3>MITRE ATT&amp;CK</h3><p><code>T1566</code> Phishing</p>
+</div>
+
+<p class="muted">Sample emails are synthetic. Scores are heuristic and explainable, not a guarantee.</p>
+</main></body></html>

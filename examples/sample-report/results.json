@@ -1,0 +1,652 @@
+{
+  "tool_version": "0.1.0",
+  "results": [
+    {
+      "file": "samples/01-legit-newsletter.eml",
+      "subject": "Contoso Security Bulletin \u2013 December 2026",
+      "from": "Contoso Security Team <security-news@contoso.com>",
+      "reply_to": [],
+      "return_path": "bounce-7731@bounces.contoso.com",
+      "date": "Tue, 01 Dec 2026 08:02:11 +0000",
+      "originating_ip": "10.20.30.40",
+      "score": 0,
+      "verdict": "low risk",
+      "authentication": {
+        "spf": "pass",
+        "spf_domain": "bounces.contoso.com",
+        "dkim": "pass",
+        "dkim_domain": "contoso.com",
+        "dmarc": "pass",
+        "dmarc_domain": "contoso.com",
+        "raw": "mx.northwindtraders.com; spf=pass smtp.mailfrom=bounces.contoso.com; dkim=pass header.d=contoso.com; dmarc=pass header.from=contoso.com",
+        "dkim_signature_domains": [
+          "contoso.com"
+        ]
+      },
+      "dmarc_alignment": {
+        "from_domain": "contoso.com",
+        "spf_result": "pass",
+        "spf_domain": "bounces.contoso.com",
+        "spf_aligned": true,
+        "dkim_result": "pass",
+        "dkim_domain": "contoso.com",
+        "dkim_aligned": true,
+        "computed_dmarc": "pass",
+        "reported_dmarc": "pass"
+      },
+      "received_hops": [
+        {
+          "index": 1,
+          "from_host": "mail-out3.contoso.com",
+          "from_ip": "10.20.30.40",
+          "by_host": "mx.northwindtraders.com",
+          "timestamp": "2026-12-01T08:02:11+00:00",
+          "raw": "from mail-out3.contoso.com (mail-out3.contoso.com [10.20.30.40]) by mx.northwindtraders.com with ESMTPS; Tue, 01 Dec 2026 08:02:11 +0000"
+        }
+      ],
+      "findings": [],
+      "urls": [
+        {
+          "url": "https://www.contoso.com/security/bulletins/2026-12",
+          "defanged": "hxxps[://]www[.]contoso[.]com/security/bulletins/2026-12",
+          "host": "www.contoso.com",
+          "org_domain": "contoso.com",
+          "anchor_text": "security bulletin page",
+          "flags": []
+        }
+      ],
+      "attachments": [],
+      "iocs": {
+        "sender_addresses": [
+          "bounce-7731@bounces.contoso.com",
+          "security-news@contoso.com"
+        ],
+        "domains": [
+          "contoso.com",
+          "www.contoso.com"
+        ],
+        "urls_defanged": [
+          "hxxps[://]www[.]contoso[.]com/security/bulletins/2026-12"
+        ],
+        "relay_ips": [
+          "10.20.30.40"
+        ],
+        "attachment_sha256": []
+      }
+    },
+    {
+      "file": "samples/02-credential-phish.eml",
+      "subject": "Urgent: your Contoso password expires today",
+      "from": "Contoso IT Support <it-support@c0ntoso.com>",
+      "reply_to": [
+        "helpdesk-reset@mail-collector.example"
+      ],
+      "return_path": "bounce@bulk-mailer.xyz",
+      "date": "Tue, 01 Dec 2026 09:41:52 +0000",
+      "originating_ip": "203.0.113.66",
+      "score": 100,
+      "verdict": "malicious",
+      "authentication": {
+        "spf": "fail",
+        "spf_domain": "bulk-mailer.xyz",
+        "dkim": "none",
+        "dkim_domain": null,
+        "dmarc": "fail",
+        "dmarc_domain": "c0ntoso.com",
+        "raw": "mx.contoso.com; spf=fail smtp.mailfrom=bulk-mailer.xyz; dkim=none; dmarc=fail header.from=c0ntoso.com",
+        "dkim_signature_domains": []
+      },
+      "dmarc_alignment": {
+        "from_domain": "c0ntoso.com",
+        "spf_result": "fail",
+        "spf_domain": "bulk-mailer.xyz",
+        "spf_aligned": false,
+        "dkim_result": "none",
+        "dkim_domain": null,
+        "dkim_aligned": false,
+        "computed_dmarc": "fail",
+        "reported_dmarc": "fail"
+      },
+      "received_hops": [
+        {
+          "index": 1,
+          "from_host": "mx.contoso.com",
+          "from_ip": "10.0.0.25",
+          "by_host": "mailstore.contoso.com",
+          "timestamp": "2026-12-01T09:41:52+00:00",
+          "raw": "from mx.contoso.com (mx.contoso.com [10.0.0.25]) by mailstore.contoso.com with ESMTPS; Tue, 01 Dec 2026 09:41:52 +0000"
+        },
+        {
+          "index": 2,
+          "from_host": "smtp.bulk-mailer.xyz",
+          "from_ip": "203.0.113.66",
+          "by_host": "mx.contoso.com",
+          "timestamp": "2026-12-01T09:41:50+00:00",
+          "raw": "from smtp.bulk-mailer.xyz (smtp.bulk-mailer.xyz [203.0.113.66]) by mx.contoso.com with ESMTPS; Tue, 01 Dec 2026 09:41:50 +0000"
+        }
+      ],
+      "findings": [
+        {
+          "id": "AUTH-SPF",
+          "title": "SPF fail",
+          "points": 15,
+          "evidence": "spf=fail smtp.mailfrom=bulk-mailer.xyz",
+          "why": "The sending server is not authorised to send for the envelope domain.",
+          "mitre": [
+            "T1566"
+          ]
+        },
+        {
+          "id": "AUTH-DKIM",
+          "title": "DKIM none",
+          "points": 8,
+          "evidence": "dkim=none",
+          "why": "No valid cryptographic signature proves the message came from the claimed domain unmodified.",
+          "mitre": []
+        },
+        {
+          "id": "AUTH-DMARC",
+          "title": "DMARC fails (no aligned SPF or DKIM pass)",
+          "points": 20,
+          "evidence": "From domain c0ntoso.com; SPF domain bulk-mailer.xyz (fail); DKIM domain None (none); receiver reported dmarc=fail",
+          "why": "Nothing authenticates the visible From domain, which is exactly what spoofing exploits.",
+          "mitre": [
+            "T1566",
+            "T1656"
+          ]
+        },
+        {
+          "id": "SENDER-REPLYTO",
+          "title": "Reply-To differs from From domain",
+          "points": 15,
+          "evidence": "From it-support@c0ntoso.com / Reply-To helpdesk-reset@mail-collector.example",
+          "why": "Replies would go to a different organisation, a classic way to harvest responses or run BEC.",
+          "mitre": []
+        },
+        {
+          "id": "SENDER-RETURNPATH",
+          "title": "Return-Path domain differs from From domain",
+          "points": 5,
+          "evidence": "Return-Path bounce@bulk-mailer.xyz",
+          "why": "Common with legitimate bulk mailers too, so it adds little on its own.",
+          "mitre": []
+        },
+        {
+          "id": "SENDER-LOOKALIKE",
+          "title": "Sender domain imitates contoso.com",
+          "points": 30,
+          "evidence": "c0ntoso.com vs contoso.com",
+          "why": "Lookalike domains are registered to impersonate a trusted organisation.",
+          "mitre": [
+            "T1566",
+            "T1656",
+            "T1583.001"
+          ]
+        },
+        {
+          "id": "CONTENT-URGENCY",
+          "title": "Urgency or pressure language",
+          "points": 10,
+          "evidence": "urgent, immediately, within 24 hours, expires today, verify your account, password expires, action required",
+          "why": "Pressure reduces the chance the recipient stops to verify.",
+          "mitre": []
+        },
+        {
+          "id": "CONTENT-CREDS",
+          "title": "Asks the user to verify, reset or enter credentials",
+          "points": 10,
+          "evidence": "credential-related wording",
+          "why": "Credential harvesting is the most common phishing goal.",
+          "mitre": [
+            "T1566.002",
+            "T1598.003"
+          ]
+        },
+        {
+          "id": "URL-NO_TLS",
+          "title": "Link uses plain HTTP",
+          "points": 4,
+          "evidence": "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber",
+          "why": "Static link analysis (the link was not opened).",
+          "mitre": [
+            "T1566.002"
+          ]
+        },
+        {
+          "id": "URL-SUSPICIOUS_TLD",
+          "title": "Domain on a frequently abused TLD",
+          "points": 8,
+          "evidence": "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber",
+          "why": "Static link analysis (the link was not opened).",
+          "mitre": [
+            "T1566.002"
+          ]
+        },
+        {
+          "id": "URL-LOOKALIKE",
+          "title": "Link points to a lookalike of a protected domain",
+          "points": 25,
+          "evidence": "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber [contoso.com]",
+          "why": "Static link analysis (the link was not opened).",
+          "mitre": [
+            "T1566.002"
+          ]
+        },
+        {
+          "id": "URL-DISPLAY_MISMATCH",
+          "title": "Link text shows a different domain than the real target",
+          "points": 25,
+          "evidence": "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber [portal.contoso.com]",
+          "why": "Static link analysis (the link was not opened).",
+          "mitre": [
+            "T1566.002"
+          ]
+        },
+        {
+          "id": "URL-URL_SHORTENER",
+          "title": "URL shortener hides the destination",
+          "points": 8,
+          "evidence": "hxxps[://]bit[.]ly/3xPwReset",
+          "why": "Static link analysis (the link was not opened).",
+          "mitre": [
+            "T1566.002"
+          ]
+        }
+      ],
+      "urls": [
+        {
+          "url": "http://contoso.com.account-verify.xyz/login?user=a.weber",
+          "defanged": "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber",
+          "host": "contoso.com.account-verify.xyz",
+          "org_domain": "account-verify.xyz",
+          "anchor_text": "https://portal.contoso.com/reset",
+          "flags": [
+            "no_tls",
+            "suspicious_tld",
+            "lookalike:contoso.com",
+            "display_mismatch:portal.contoso.com"
+          ]
+        },
+        {
+          "url": "https://bit.ly/3xPwReset",
+          "defanged": "hxxps[://]bit[.]ly/3xPwReset",
+          "host": "bit.ly",
+          "org_domain": "bit.ly",
+          "anchor_text": "this short link",
+          "flags": [
+            "url_shortener"
+          ]
+        }
+      ],
+      "attachments": [],
+      "iocs": {
+        "sender_addresses": [
+          "bounce@bulk-mailer.xyz",
+          "helpdesk-reset@mail-collector.example",
+          "it-support@c0ntoso.com"
+        ],
+        "domains": [
+          "bit.ly",
+          "c0ntoso.com",
+          "contoso.com.account-verify.xyz"
+        ],
+        "urls_defanged": [
+          "hxxp[://]contoso[.]com[.]account-verify[.]xyz/login?user=a[.]weber",
+          "hxxps[://]bit[.]ly/3xPwReset"
+        ],
+        "relay_ips": [
+          "10.0.0.25",
+          "203.0.113.66"
+        ],
+        "attachment_sha256": []
+      }
+    },
+    {
+      "file": "samples/03-malware-invoice.eml",
+      "subject": "Invoice 7781 overdue \u2013 payment required",
+      "from": "Fabrikam Billing <billing@fabrikam-invoices.top>",
+      "reply_to": [],
+      "return_path": "billing@fabrikam-invoices.top",
+      "date": "Tue, 01 Dec 2026 11:15:03 +0000",
+      "originating_ip": "198.51.100.140",
+      "score": 100,
+      "verdict": "malicious",
+      "authentication": {
+        "spf": "softfail",
+        "spf_domain": "fabrikam-invoices.top",
+        "dkim": "none",
+        "dkim_domain": null,
+        "dmarc": "fail",
+        "dmarc_domain": "fabrikam-invoices.top",
+        "raw": "mx.northwindtraders.com; spf=softfail smtp.mailfrom=fabrikam-invoices.top; dkim=none; dmarc=fail header.from=fabrikam-invoices.top",
+        "dkim_signature_domains": []
+      },
+      "dmarc_alignment": {
+        "from_domain": "fabrikam-invoices.top",
+        "spf_result": "softfail",
+        "spf_domain": "fabrikam-invoices.top",
+        "spf_aligned": true,
+        "dkim_result": "none",
+        "dkim_domain": null,
+        "dkim_aligned": false,
+        "computed_dmarc": "fail",
+        "reported_dmarc": "fail"
+      },
+      "received_hops": [
+        {
+          "index": 1,
+          "from_host": "vps-1187.example-hosting.net",
+          "from_ip": "198.51.100.140",
+          "by_host": "mx.northwindtraders.com",
+          "timestamp": "2026-12-01T11:15:03+00:00",
+          "raw": "from vps-1187.example-hosting.net (vps-1187.example-hosting.net [198.51.100.140]) by mx.northwindtraders.com with ESMTPS; Tue, 01 Dec 2026 11:15:03 +0000"
+        }
+      ],
+      "findings": [
+        {
+          "id": "AUTH-SPF",
+          "title": "SPF softfail",
+          "points": 8,
+          "evidence": "spf=softfail smtp.mailfrom=fabrikam-invoices.top",
+          "why": "The sending server is not authorised to send for the envelope domain.",
+          "mitre": [
+            "T1566"
+          ]
+        },
+        {
+          "id": "AUTH-DKIM",
+          "title": "DKIM none",
+          "points": 8,
+          "evidence": "dkim=none",
+          "why": "No valid cryptographic signature proves the message came from the claimed domain unmodified.",
+          "mitre": []
+        },
+        {
+          "id": "AUTH-DMARC",
+          "title": "DMARC fails (no aligned SPF or DKIM pass)",
+          "points": 20,
+          "evidence": "From domain fabrikam-invoices.top; SPF domain fabrikam-invoices.top (softfail); DKIM domain None (none); receiver reported dmarc=fail",
+          "why": "Nothing authenticates the visible From domain, which is exactly what spoofing exploits.",
+          "mitre": [
+            "T1566",
+            "T1656"
+          ]
+        },
+        {
+          "id": "SENDER-LOOKALIKE",
+          "title": "Sender domain imitates fabrikam.com",
+          "points": 30,
+          "evidence": "fabrikam-invoices.top vs fabrikam.com",
+          "why": "Lookalike domains are registered to impersonate a trusted organisation.",
+          "mitre": [
+            "T1566",
+            "T1656",
+            "T1583.001"
+          ]
+        },
+        {
+          "id": "CONTENT-URGENCY",
+          "title": "Urgency or pressure language",
+          "points": 8,
+          "evidence": "immediately, final notice",
+          "why": "Pressure reduces the chance the recipient stops to verify.",
+          "mitre": []
+        },
+        {
+          "id": "CONTENT-PAYMENT",
+          "title": "Payment request from an unverified sender",
+          "points": 15,
+          "evidence": "payment, invoice",
+          "why": "Requests to move money must be verified out of band (phone the known contact).",
+          "mitre": []
+        },
+        {
+          "id": "ATT-EXECUTABLE",
+          "title": "Executable or script attachment with double extension",
+          "points": 40,
+          "evidence": "Invoice_7781.pdf.exe (application/octet-stream, sha256 8e4d922bf0464c47\u2026)",
+          "why": "Opening it runs code on the endpoint.",
+          "mitre": [
+            "T1566.001",
+            "T1204.002"
+          ]
+        },
+        {
+          "id": "ATT-MACRO",
+          "title": "Macro-enabled Office attachment",
+          "points": 25,
+          "evidence": "Payment_details.docm (sha256 8e4d922bf0464c47\u2026)",
+          "why": "Macros are a common initial-access payload.",
+          "mitre": [
+            "T1566.001",
+            "T1204.002"
+          ]
+        }
+      ],
+      "urls": [],
+      "attachments": [
+        {
+          "filename": "Invoice_7781.pdf.exe",
+          "content_type": "application/octet-stream",
+          "size": 84,
+          "sha256": "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d",
+          "md5": "2362c073ad8a070696cf79bed45f52da"
+        },
+        {
+          "filename": "Payment_details.docm",
+          "content_type": "application/vnd.ms-word.document.macroenabled.12",
+          "size": 84,
+          "sha256": "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d",
+          "md5": "2362c073ad8a070696cf79bed45f52da"
+        }
+      ],
+      "iocs": {
+        "sender_addresses": [
+          "billing@fabrikam-invoices.top"
+        ],
+        "domains": [
+          "fabrikam-invoices.top"
+        ],
+        "urls_defanged": [],
+        "relay_ips": [
+          "198.51.100.140"
+        ],
+        "attachment_sha256": [
+          "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d",
+          "8e4d922bf0464c4793f52dfff7bb4dedde595c4652dba1731736ff472708345d"
+        ]
+      }
+    },
+    {
+      "file": "samples/04-bec-ceo-fraud.eml",
+      "subject": "Confidential \u2013 quick favour",
+      "from": "Olivia Weber <olivia.weber.office@gmail.com>",
+      "reply_to": [
+        "olivia.weber.ceo@proton.me"
+      ],
+      "return_path": "olivia.weber.office@gmail.com",
+      "date": "Tue, 01 Dec 2026 16:58:40 +0000",
+      "originating_ip": "192.0.2.41",
+      "score": 68,
+      "verdict": "malicious",
+      "authentication": {
+        "spf": "pass",
+        "spf_domain": "gmail.com",
+        "dkim": "pass",
+        "dkim_domain": "gmail.com",
+        "dmarc": "pass",
+        "dmarc_domain": "gmail.com",
+        "raw": "mx.northwindtraders.com; spf=pass smtp.mailfrom=gmail.com; dkim=pass header.d=gmail.com; dmarc=pass header.from=gmail.com",
+        "dkim_signature_domains": [
+          "gmail.com"
+        ]
+      },
+      "dmarc_alignment": {
+        "from_domain": "gmail.com",
+        "spf_result": "pass",
+        "spf_domain": "gmail.com",
+        "spf_aligned": true,
+        "dkim_result": "pass",
+        "dkim_domain": "gmail.com",
+        "dkim_aligned": true,
+        "computed_dmarc": "pass",
+        "reported_dmarc": "pass"
+      },
+      "received_hops": [
+        {
+          "index": 1,
+          "from_host": "mail-sor-f41.google.com",
+          "from_ip": "192.0.2.41",
+          "by_host": "mx.northwindtraders.com",
+          "timestamp": "2026-12-01T16:58:40+00:00",
+          "raw": "from mail-sor-f41.google.com (mail-sor-f41.google.com [192.0.2.41]) by mx.northwindtraders.com with ESMTPS; Tue, 01 Dec 2026 16:58:40 +0000"
+        }
+      ],
+      "findings": [
+        {
+          "id": "SENDER-REPLYTO",
+          "title": "Reply-To differs from From domain",
+          "points": 15,
+          "evidence": "From olivia.weber.office@gmail.com / Reply-To olivia.weber.ceo@proton.me",
+          "why": "Replies would go to a different organisation, a classic way to harvest responses or run BEC.",
+          "mitre": []
+        },
+        {
+          "id": "SENDER-EXEC-FREEMAIL",
+          "title": "Executive name sent from a free webmail account",
+          "points": 30,
+          "evidence": "'Olivia Weber' <olivia.weber.office@gmail.com>",
+          "why": "Typical of CEO fraud / business email compromise; authentication passes because the attacker owns the freemail account.",
+          "mitre": [
+            "T1656",
+            "T1585.002"
+          ]
+        },
+        {
+          "id": "CONTENT-URGENCY",
+          "title": "Urgency or pressure language",
+          "points": 8,
+          "evidence": "urgent, confidential",
+          "why": "Pressure reduces the chance the recipient stops to verify.",
+          "mitre": []
+        },
+        {
+          "id": "CONTENT-PAYMENT",
+          "title": "Payment request from an unverified sender",
+          "points": 15,
+          "evidence": "wire transfer, bank details",
+          "why": "Requests to move money must be verified out of band (phone the known contact).",
+          "mitre": []
+        }
+      ],
+      "urls": [],
+      "attachments": [],
+      "iocs": {
+        "sender_addresses": [
+          "olivia.weber.ceo@proton.me",
+          "olivia.weber.office@gmail.com"
+        ],
+        "domains": [
+          "gmail.com"
+        ],
+        "urls_defanged": [],
+        "relay_ips": [
+          "192.0.2.41"
+        ],
+        "attachment_sha256": []
+      }
+    },
+    {
+      "file": "samples/05-legit-mailing-list.eml",
+      "subject": "Team lunch Friday",
+      "from": "Daniel Brandt <d.brandt@northwindtraders.com>",
+      "reply_to": [],
+      "return_path": "bounces@lists.northwindtraders-events.org",
+      "date": "Wed, 02 Dec 2026 07:30:00 +0000",
+      "originating_ip": "10.8.0.12",
+      "score": 13,
+      "verdict": "low risk",
+      "authentication": {
+        "spf": "softfail",
+        "spf_domain": "lists.northwindtraders-events.org",
+        "dkim": "pass",
+        "dkim_domain": "northwindtraders.com",
+        "dmarc": "pass",
+        "dmarc_domain": "northwindtraders.com",
+        "raw": "mx.northwindtraders.com; spf=softfail smtp.mailfrom=lists.northwindtraders-events.org; dkim=pass header.d=northwindtraders.com; dmarc=pass header.from=northwindtraders.com",
+        "dkim_signature_domains": [
+          "northwindtraders.com"
+        ]
+      },
+      "dmarc_alignment": {
+        "from_domain": "northwindtraders.com",
+        "spf_result": "softfail",
+        "spf_domain": "lists.northwindtraders-events.org",
+        "spf_aligned": false,
+        "dkim_result": "pass",
+        "dkim_domain": "northwindtraders.com",
+        "dkim_aligned": true,
+        "computed_dmarc": "pass",
+        "reported_dmarc": "pass"
+      },
+      "received_hops": [
+        {
+          "index": 1,
+          "from_host": "lists.northwindtraders-events.org",
+          "from_ip": "10.8.0.12",
+          "by_host": "mx.northwindtraders.com",
+          "timestamp": "2026-12-02T07:30:00+00:00",
+          "raw": "from lists.northwindtraders-events.org (lists.northwindtraders-events.org [10.8.0.12]) by mx.northwindtraders.com with ESMTPS; Wed, 02 Dec 2026 07:30:00 +0000"
+        }
+      ],
+      "findings": [
+        {
+          "id": "AUTH-SPF",
+          "title": "SPF softfail",
+          "points": 8,
+          "evidence": "spf=softfail smtp.mailfrom=lists.northwindtraders-events.org",
+          "why": "The sending server is not authorised to send for the envelope domain.",
+          "mitre": [
+            "T1566"
+          ]
+        },
+        {
+          "id": "SENDER-RETURNPATH",
+          "title": "Return-Path domain differs from From domain",
+          "points": 5,
+          "evidence": "Return-Path bounces@lists.northwindtraders-events.org",
+          "why": "Common with legitimate bulk mailers too, so it adds little on its own.",
+          "mitre": []
+        }
+      ],
+      "urls": [
+        {
+          "url": "https://intranet.northwindtraders.com/canteen",
+          "defanged": "hxxps[://]intranet[.]northwindtraders[.]com/canteen",
+          "host": "intranet.northwindtraders.com",
+          "org_domain": "northwindtraders.com",
+          "anchor_text": null,
+          "flags": []
+        }
+      ],
+      "attachments": [],
+      "iocs": {
+        "sender_addresses": [
+          "bounces@lists.northwindtraders-events.org",
+          "d.brandt@northwindtraders.com"
+        ],
+        "domains": [
+          "intranet.northwindtraders.com",
+          "northwindtraders.com"
+        ],
+        "urls_defanged": [
+          "hxxps[://]intranet[.]northwindtraders[.]com/canteen"
+        ],
+        "relay_ips": [
+          "10.8.0.12"
+        ],
+        "attachment_sha256": []
+      }
+    }
+  ]
+}
