@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishing-email-analyzer"
+version = "0.1.0"
+description = "Static, explainable phishing analysis of .eml files: headers, SPF/DKIM/DMARC alignment, lookalike domains, deceptive links, risky attachments, IOC extraction and reports."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Maaz Bin Iftikhar" }]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0", "Jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+phishscan = "phishscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+phishscan = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
